@@ -8,7 +8,7 @@ import game_world
 import common
 
 from boy import Boy
-from court import Court
+from court import TileCourt as Court
 
 
 def handle_events():

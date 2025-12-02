@@ -52,6 +52,8 @@ class Idle:
 
     def draw(self):
         sx, sy = self.boy.x - common.court.window_left, self.boy.y - common.court.window_bottom # 화면상의 X, Y위치
+        # sx, sy = get_canvas_width() // 2, get_canvas_height() // 2 # 항상 중앙에 그린다
+
         if self.boy.face_dir == 1:  # right
             self.boy.image.clip_draw(int(self.boy.frame) * 100, 300, 100, 100, sx, sy)
         else:  # face_dir == -1: # left
@@ -77,6 +79,7 @@ class Run:
 
     def draw(self):
         sx, sy = self.boy.x - common.court.window_left, self.boy.y - common.court.window_bottom # 화면상의 X, Y위치
+        # sx, sy = get_canvas_width() // 2, get_canvas_height() // 2
         if self.boy.xdir == 0: # 위 아래로 움직이는 경우
             if self.boy.face_dir == 1: # right
                 self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, sx, sy)
@@ -122,8 +125,9 @@ class Boy:
         # self.x = clamp(get_canvas_width() / 2, self.x, common.court.w - get_canvas_width() / 2)
         # self.y = clamp(get_canvas_height() / 2, self.y, common.court.h - get_canvas_height() / 2)
 
-        self.x = clamp(50.0, self.x, int(common.court.w - 50))
-        self.y = clamp(50.0, self.y, int(common.court.h - 50))
+        # self.x = clamp(50.0, self.x, int(common.court.w - 50))
+        # self.y = clamp(50.0, self.y, int(common.court.h - 50))
+        pass
 
 
     def handle_event(self, event):

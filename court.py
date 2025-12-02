@@ -29,9 +29,10 @@ class TileCourt:
     def __init__(self):
         self.cw = get_canvas_width()
         self.ch = get_canvas_height()
-
-        # fill here
-
+        self.w = 800*3
+        self.h = 600*3
+        # tile map 2차원 배열
+        self.tiles = [ [ load_image(f'cube{x}{y}.png') for x in range(3) ] for y in range(3) ]
 
     def update(self):
         pass
@@ -41,6 +42,17 @@ class TileCourt:
         self.window_bottom = clamp(0, int(common.boy.y) - self.ch // 2, self.h - self.ch - 1)
 
         # fill here
+        tile_left = self.window_left // 800
+        tile_right = (self.window_left + self.cw) // 800
+        left_offset = self.window_left % 800
+
+        tile_bottom = self.window_bottom // 600
+        tile_top = (self.window_bottom + self.ch) // 600
+        bottom_offset = self.window_bottom % 600
+
+        for ty in range(tile_bottom, tile_top+1):
+            for tx in range(tile_left, tile_right+1):
+                self.tiles[ty][tx].draw_to_origin(-left_offset + (tx-tile_left)*800, -bottom_offset+(ty-tile_bottom)*600)
 
 
 class InfiniteCourt:
@@ -62,19 +74,20 @@ class InfiniteCourt:
         # quadrant 3
         self.q3l = (int(common.boy.x) - self.cw // 2) % self.w
         self.q3b = (int(common.boy.y) - self.ch // 2) % self.h
-        self.q3w = clamp(0, self.w - self.q3l, self.w)
-        self.q3h = clamp(0, self.h - self.q3b, self.h)
-        # quadrant 2
+        self.q3w = clamp(0, self.w - self.q3l, self.cw)
+        self.q3h = clamp(0, self.h - self.q3b, self.ch)
+
+        #     quadrant 2
         self.q2l = self.q3l
         self.q2b = 0
         self.q2w = self.q3w
         self.q2h = self.ch - self.q3h
-        # quadrand 4
+        #     quadrant 4
         self.q4l = 0
         self.q4b = self.q3b
         self.q4w = self.cw - self.q3w
         self.q4h = self.q3h
-        # quadrand 1
+        #     quadrant 1
         self.q1l = 0
         self.q1b = 0
         self.q1w = self.q4w
